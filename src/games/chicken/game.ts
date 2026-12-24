@@ -68,25 +68,28 @@ export function startChicken(): void {
     shell.showStanding();
   }
 
-  listenForSwipes({
-    tap: () => {
-      if (!shell.running()) {
-        return;
-      }
-      if (state.phase === 'ready') {
-        shell.hint('');
-        start(state);
-      } else {
-        hop(state, 'up');
-      }
+  listenForSwipes(
+    {
+      tap: () => {
+        if (!shell.running()) {
+          return;
+        }
+        if (state.phase === 'ready') {
+          shell.hint('');
+          start(state);
+        } else {
+          hop(state, 'up');
+        }
+      },
+      swipe: (direction) => {
+        if (shell.running()) {
+          hop(state, direction);
+        }
+      },
+      pause: () => shell.togglePause(),
     },
-    swipe: (direction) => {
-      if (shell.running()) {
-        hop(state, direction);
-      }
-    },
-    pause: () => shell.togglePause(),
-  });
+    { oneMoveATouch: true },
+  );
 
   shell.launch(WORLD, '#17162b', (pixels) => {
     return new ChickenScene(

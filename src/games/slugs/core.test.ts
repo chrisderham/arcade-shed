@@ -107,6 +107,26 @@ describe('the hose', () => {
     expect(events).toContain('washed');
   });
 
+  it('only runs while you press, so a pot can be a shelter', () => {
+    const state = playing(['s.......']);
+    state.chips = newGame().chips;
+    const chips = state.chips.length;
+    movePlayer(state, 62);
+    state.firing = false;
+    expect(types(run(state, 1.5))).not.toContain('squirt');
+    expect(state.chips).toHaveLength(chips);
+    state.firing = true;
+    expect(types(run(state, 0.1))).toContain('squirt');
+  });
+
+  it('loses its prize at the end of the wave', () => {
+    const state = playing(['s.......']);
+    usePrize(state, 'twin');
+    nextWave(state);
+    expect(state.hose).toBeNull();
+    expect(state.squirts).toBe(0);
+  });
+
   it('goes back to normal when a prize runs out', () => {
     const state = playing(['s.......']);
     movePlayer(state, 390);

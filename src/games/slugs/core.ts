@@ -1,5 +1,5 @@
 // The rules of Slugs Away!, with nothing about drawing, sound or touch, so they can be tested on their own.
-// Garden pests march down in rows. You slide along the bottom with a hose that never stops.
+// Garden pests march down in rows. You slide along the bottom with a hose.
 // Distances are in world units: the garden is always 400 x 720. Times are in seconds.
 
 import type { Wave } from './waves';
@@ -96,6 +96,8 @@ export interface State {
   x: number;
   safe: number;
   hitLeft: number;
+  /** The hose only runs while you press, so you can shelter behind a pot without breaking it. */
+  firing: boolean;
   hose: Hose | null;
   squirts: number;
   shotWait: number;
@@ -140,6 +142,7 @@ export function newGame(): State {
     x: WORLD.width / 2,
     safe: 0,
     hitLeft: 0,
+    firing: true,
     hose: null,
     squirts: 0,
     shotWait: 0,
@@ -181,6 +184,9 @@ function prepareWave(state: State, wave: number): void {
   state.shots = [];
   state.blobs = [];
   state.prizes = [];
+  // Prizes last for the wave they were won in.
+  state.hose = null;
+  state.squirts = 0;
   state.blobWait = 1.4;
   state.diveWait = 5;
   state.golden = null;
@@ -310,7 +316,7 @@ function guardLine(state: State, events: GameEvent[]): void {
 
 function squirt(state: State, events: GameEvent[]): void {
   state.shotWait -= STEP;
-  if (state.shotWait > 0) {
+  if (state.shotWait > 0 || !state.firing) {
     return;
   }
   state.shotWait = SHOT_EVERY;

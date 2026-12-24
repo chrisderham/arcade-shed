@@ -14,6 +14,16 @@ const SWIPE_DISTANCE = 22;
 /** A finger that has hardly moved for this long is a tap: waiting for it to lift would make jumps feel late. */
 const TAP_AFTER_MS = 85;
 const TAP_WOBBLE = 9;
+/** When taps wait for the finger to lift, moving further than this makes it a short swipe instead. */
+const SHORT_SWIPE = 12;
+
+export interface SwipeOptions {
+  /**
+   * For games where a wrong move is worse than a late one: a tap only counts when the finger lifts, so a slow swipe is
+   * never taken for a tap first, and each touch makes one move at most.
+   */
+  readonly oneMoveATouch?: boolean;
+}
 
 const KEYS: Readonly<Record<string, Direction>> = {
   ArrowLeft: 'left',
@@ -22,7 +32,7 @@ const KEYS: Readonly<Record<string, Direction>> = {
   ArrowDown: 'down',
 };
 
-export function listenForSwipes(handlers: SwipeHandlers): void {
+export function listenForSwipes(handlers: SwipeHandlers, { oneMoveATouch = false }: SwipeOptions = {}): void {
   let finger: number | null = null;
   let startX = 0;
   let startY = 0;
@@ -48,6 +58,9 @@ export function listenForSwipes(handlers: SwipeHandlers): void {
     moved = 0;
     done = false;
     window.clearTimeout(timer);
+    if (oneMoveATouch) {
+      return;
+    }
     timer = window.setTimeout(() => {
       if (moved < TAP_WOBBLE) {
         tap();
@@ -56,7 +69,7 @@ export function listenForSwipes(handlers: SwipeHandlers): void {
   });
 
   window.addEventListener('pointermove', (event) => {
-    if (event.pointerId !== finger) {
+    if (event.pointerId !== finger || (oneMoveATouch && done)) {
       return;
     }
     const dx = event.clientX - startX;
@@ -76,7 +89,14 @@ export function listenForSwipes(handlers: SwipeHandlers): void {
     if (event.pointerId === finger) {
       finger = null;
       window.clearTimeout(timer);
-      tap();
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (oneMoveATouch && !done && Math.hypot(dx, dy) > SHORT_SWIPE) {
+        done = true;
+        handlers.swipe(directionOf(dx, dy));
+      } else {
+        tap();
+      }
     }
   });
 

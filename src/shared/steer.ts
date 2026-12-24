@@ -14,6 +14,8 @@ export interface SteerHandlers {
 export interface Steer {
   /** -1, 0 or 1: the arrow key being held. */
   readonly keys: () => number;
+  /** True while a finger, the mouse button or Space is down. */
+  readonly pressing: () => boolean;
 }
 
 export function steer(stage: HTMLElement, worldWidth: number, handlers: SteerHandlers): Steer {
@@ -60,17 +62,24 @@ export function steer(stage: HTMLElement, worldWidth: number, handlers: SteerHan
       return;
     } else if (event.key === ' ' && !onButton(event)) {
       event.preventDefault();
+      held.add(event.key);
       handlers.fire();
     } else if (event.key === 'Escape' || event.key === 'p') {
       handlers.pause();
     }
   });
   window.addEventListener('keyup', (event) => held.delete(event.key));
-  window.addEventListener('blur', () => held.clear());
+  window.addEventListener('blur', () => {
+    held.clear();
+    finger = null;
+  });
   // Stops the long-press menu on a finger that rests on the screen.
   window.addEventListener('contextmenu', (event) => event.preventDefault());
 
-  return { keys: () => Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft')) };
+  return {
+    keys: () => Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft')),
+    pressing: () => finger !== null || held.has(' '),
+  };
 }
 
 function onButton(event: Event): boolean {

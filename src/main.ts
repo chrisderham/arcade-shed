@@ -11,6 +11,15 @@ const GAMES: Readonly<Record<string, () => Promise<void>>> = {
   shoo: async () => (await import('./games/shoo/game')).startShoo(),
   slugs: async () => (await import('./games/slugs/game')).startSlugs(),
   chicken: async () => (await import('./games/chicken/game')).startChicken(),
+  duster: async () => (await import('./games/duster/game')).startDuster(),
+  beanstalk: async () => (await import('./games/beanstalk/game')).startBeanstalk(),
+  balloon: async () => (await import('./games/balloon/game')).startBalloon(),
+  fete: async () => (await import('./games/fete/game')).startFete(),
+  mushrooms: async () => (await import('./games/mushrooms/game')).startMushrooms(),
+  turnips: async () => (await import('./games/turnips/game')).startTurnips(),
+  cats: async () => (await import('./games/cats/game')).startCats(),
+  pumpkins: async () => (await import('./games/pumpkins/game')).startPumpkins(),
+  pig: async () => (await import('./games/pig/game')).startPig(),
 };
 
 const chosen = GAMES[location.hash.slice(1)];
@@ -30,8 +39,26 @@ function showPicker(): void {
       element(`best-${id}`).textContent = `Best ${number(best)}`;
     }
   }
+  labelCards();
   element('version').textContent = `Version ${__APP_VERSION__}`;
   element('picker').hidden = false;
+}
+
+/** Says which device each game suits best, and puts the ones that suit this device first. */
+function labelCards(): void {
+  const here = window.matchMedia('(pointer: coarse)').matches ? 'phone' : 'laptop';
+  const list = element('picker').querySelector('nav')!;
+  const cards = [...list.querySelectorAll<HTMLElement>('.card')];
+  for (const card of cards) {
+    const best = card.dataset.best;
+    if (best === 'phone' || best === 'laptop') {
+      const label = document.createElement('i');
+      label.textContent = `Best on ${best}`;
+      card.querySelector('span')!.append(label);
+    }
+  }
+  const later = (card: HTMLElement) => Number(card.dataset.best !== 'both' && card.dataset.best !== here);
+  list.append(...cards.sort((a, b) => later(a) - later(b)));
 }
 
 function showShare(): void {

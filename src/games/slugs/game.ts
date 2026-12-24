@@ -32,7 +32,7 @@ export function startSlugs(): void {
     },
     resumed: () => {
       if (state.phase === 'ready') {
-        shell.hint('Drag anywhere to move.\nThe hose never stops.\nPots shelter you, but they wear away.\nHit the golden snail for a prize.\nTap to start.');
+        shell.hint('Drag to move and squirt.\nLift off to stop, and hide behind a pot.\nWith a mouse, hold the button to squirt.\nHit the golden snail for a prize.\nTap to start.');
       }
     },
   });
@@ -99,6 +99,7 @@ export function startSlugs(): void {
         state: () => state,
         running: () => shell.running(),
         beforeFrame: (seconds) => {
+          state.firing = controls.pressing();
           const keys = controls.keys();
           if (keys !== 0) {
             movePlayer(state, state.x + keys * KEY_SPEED * seconds);

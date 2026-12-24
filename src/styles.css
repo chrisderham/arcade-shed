@@ -170,6 +170,75 @@ button:focus-visible {
   color: var(--amber);
 }
 
+.card i {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: #3a3661;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--ink);
+}
+
+@media (min-width: 800px) {
+  /* The full width, so the scroll bar is at the edge. */
+  #picker {
+    width: 100%;
+    padding-inline: max(20px, 50% - 430px);
+  }
+
+  #picker nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Thumb buttons, in the bottom corners of the stage. */
+.pad {
+  position: absolute;
+  bottom: 2cqw;
+  display: none;
+  gap: 2cqw;
+}
+
+.pad.left {
+  left: 3cqw;
+}
+
+.pad.right {
+  right: 3cqw;
+}
+
+@media (any-pointer: coarse) {
+  .pad {
+    display: grid;
+  }
+}
+
+.pad > div {
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 13.5cqw;
+  border: 0.5cqw solid rgb(246 239 226 / 45%);
+  border-radius: 4cqw;
+  background: rgb(23 22 43 / 45%);
+}
+
+.pad > div.held {
+  background: rgb(242 165 65 / 65%);
+}
+
+.pad svg {
+  width: 8cqw;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
 #picker > small {
   color: var(--soft);
 }
