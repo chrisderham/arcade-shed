@@ -30,6 +30,11 @@ while playing. It is an installable web app (PWA) that works offline.
   shelter until the slime and your own water wear them away, and a third of the slime is aimed at you. Hit the golden snail for a twin hose, sprinkler, soapy water that goes through
   three, new pots or a life; the hose prizes last a set number of squirts. Five waves, then round again, faster.
 
+- **Why Did the Chicken?**: help five hens over a busy road and then a stream to their nests. Tap to hop forward, swipe
+  to hop any way, or use the arrow keys. Cross the stream on logs and ducks; the golden ducks dive. Each hen has 35
+  seconds. Bring a lost chick home or land on corn for a bonus. From the third farm a fox looks into empty nests: its ears
+  show first. Four farms, then round again; each is quicker than the last, and every third gives a life.
+
 **Share**, on the game picker, shows a QR code of the app's address for another phone or tablet to scan, a short address
 to read out (arcade.derham.me.uk, which forwards to the real one) and, where the device has a share menu, a button to
 send the link. The code is kept ready-made in `src/shared/share.ts`, so it works offline.
@@ -52,7 +57,7 @@ npm run icons      # regenerate the PNG icons from public/icon.svg
 Each game has a folder in `src/games` with the same files:
 
 - `core.ts`: the rules, with no drawing or touch in them. Speeds, sizes and prizes are the constants at the top.
-- `levels.ts`, `barns.ts` or `waves.ts`: the levels, for the games that have fixed ones.
+- `levels.ts`, `barns.ts`, `waves.ts` or `lanes.ts`: the levels, for the games that have fixed ones.
 - `scene.ts`: the drawing, with [Phaser](https://phaser.io).
 - `game.ts`: joins the rules, drawing, controls and words together.
 

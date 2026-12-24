@@ -10,6 +10,7 @@ const GAMES: Readonly<Record<string, () => Promise<void>>> = {
   bales: async () => (await import('./games/bales/game')).startBales(),
   shoo: async () => (await import('./games/shoo/game')).startShoo(),
   slugs: async () => (await import('./games/slugs/game')).startSlugs(),
+  chicken: async () => (await import('./games/chicken/game')).startChicken(),
 };
 
 const chosen = GAMES[location.hash.slice(1)];
