@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17162b" />
+    <meta name="description" content="Original arcade-style games for phones and tablets. No adverts." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon-180x180.png" />
+    <title>Arcade Shed</title>
+  </head>
+  <body>
+    <main id="stage">
+      <div id="canvas"></div>
+      <header id="hud" hidden>
+        <div class="figure"><span>Score</span><b id="score">0</b></div>
+        <div class="figure"><span>Level</span><b id="level">1</b></div>
+        <div class="figure"><span>Balls</span><b id="lives">3</b></div>
+        <button id="pause" type="button" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+        </button>
+      </header>
+      <p id="hint" hidden></p>
+      <section id="panel" aria-live="polite">
+        <h1 id="panel-title"></h1>
+        <p id="panel-text"></p>
+        <button id="panel-main" class="main" type="button"></button>
+        <button id="panel-restart" type="button">Start again</button>
+        <div class="pair">
+          <button id="panel-music" type="button"></button>
+          <button id="panel-sound" type="button"></button>
+        </div>
+        <small id="version"></small>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

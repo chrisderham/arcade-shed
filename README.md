@@ -1,0 +1,38 @@
+# Arcade Shed
+
+Arcade-style games for a phone or tablet: old ideas, new names, art and levels. No adverts and no network calls
+while playing. It is an installable web app (PWA) that works offline.
+
+## Games
+
+- **Smashing Panes**: a bat-and-ball game. Drag anywhere to move the bat and lift your finger to serve. Six windows,
+  then round again, faster. Each pane smashed before the ball comes back to the bat is worth more than the last.
+  Pale panes with a white edge take two hits. Boxes of fireworks blow up everything round them, and set each other
+  off; nothing else breaks grey stone. Eight panes without touching the bat sets the ball on fire for two more. Prizes: three
+  balls, a fireball that goes straight through five panes, a bowling machine on the bat (four volleys), a wide bat, a safety net, a slow
+  ball or an extra ball. Pop the balloon for its parcel. On a computer, use the mouse, or the arrow keys, Space and Escape.
+
+The music is a loop played by a small synthesiser (`src/shared/music.ts`). Parts join as the level empties and the
+combo climbs, and it speeds up. Music and sounds have separate switches on the title and pause screens.
+
+The best score and the sound and music settings are kept on the device. A game under way is not saved if the app is closed.
+
+## Developing
+
+```powershell
+npm install
+npm run dev        # http://localhost:5173
+npm test           # the rules, and a robot player that clears every level
+npm run build      # type-check, then build to dist/
+npm run icons      # regenerate the PNG icons from public/icon.svg
+```
+
+- `src/games/panes/core.ts`: the rules, with no drawing or touch in them. Speeds, sizes and prizes are the constants
+  at the top.
+- `src/games/panes/levels.ts`: the windows, drawn as text.
+- `src/games/panes/scene.ts`: the drawing, with [Phaser](https://phaser.io).
+- `src/games/panes/game.ts`: joins the rules, drawing, controls and panels together.
+- `src/shared`: sound, music, touch control and saved scores, for later games to use too.
+
+Live at <https://chrisderham.github.io/arcade-shed/>. Every push to `main` is tested, built and published by
+`.github/workflows/deploy.yml`.
