@@ -74,5 +74,5 @@ export function steer(stage: HTMLElement, worldWidth: number, handlers: SteerHan
 }
 
 function onButton(event: Event): boolean {
-  return event.target instanceof Element && event.target.closest('button') !== null;
+  return event.target instanceof Element && event.target.closest('button, a') !== null;
 }

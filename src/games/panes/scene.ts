@@ -1,6 +1,7 @@
 // Draws Smashing Panes with Phaser and runs its clock. The rules are in core.ts; the buttons and words in game.ts.
 
 import Phaser from 'phaser';
+import { CONFETTI, Effects, FLAMES } from '../../shared/effects';
 import type { Ball, Balloon, Drop, GameEvent, Pane, PowerKind, State } from './core';
 import { BALL_RADIUS, BAT, batWidth, CEILING, NET_Y, POWER_FULL, STEP, step, WORLD } from './core';
 
@@ -30,32 +31,10 @@ const MAX_FRAME = 0.05;
 /** The game holds still this long as something blows up, which makes it land harder. */
 const BLAST_PAUSE = 0.045;
 const TRAIL_LENGTH = 14;
-const FLAMES = [0xffe28a, 0xffb03b, 0xff5a1f] as const;
-const CONFETTI = [0xe8505b, 0xf2a541, 0x3fb8af, 0x4f86e8, 0xa56de2] as const;
-/** Score pops share these text objects, so a big chain reaction doesn't make hundreds. */
-const POP_COUNT = 16;
-
 interface Blast {
   readonly x: number;
   readonly y: number;
   age: number;
-}
-
-interface Pop {
-  readonly text: Phaser.GameObjects.Text;
-  left: number;
-}
-
-interface Shard {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  turn: number;
-  spin: number;
-  size: number;
-  left: number;
-  colour: number;
 }
 
 export interface SceneHooks {
@@ -70,12 +49,8 @@ export interface SceneHooks {
 export class PanesScene extends Phaser.Scene {
   private wall!: Phaser.GameObjects.Graphics;
   private art!: Phaser.GameObjects.Graphics;
-  private shards: Shard[] = [];
+  private effects!: Effects;
   private blasts: Blast[] = [];
-  private pops: Pop[] = [];
-  private nextPop = 0;
-  private banner!: Phaser.GameObjects.Text;
-  private bannerLeft = 0;
   private trails = new WeakMap<Ball, { x: number; y: number }[]>();
   private holdLeft = 0;
   private glowClock = 0;
@@ -94,20 +69,12 @@ export class PanesScene extends Phaser.Scene {
     this.wall = this.add.graphics();
     this.art = this.add.graphics();
     this.drawWall();
-    const style = { fontFamily: 'Trebuchet MS, Avenir Next, sans-serif', fontStyle: 'bold', color: '#fff3df', stroke: '#17162b' };
-    for (let i = 0; i < POP_COUNT; i++) {
-      const text = this.add.text(0, 0, '', { ...style, fontSize: 17, strokeThickness: 4 });
-      text.setResolution(this.pixels).setOrigin(0.5).setVisible(false);
-      this.pops.push({ text, left: 0 });
-    }
-    this.banner = this.add.text(WORLD.width / 2, 470, '', { ...style, fontSize: 38, color: '#ffd35c', strokeThickness: 7 });
-    this.banner.setResolution(this.pixels).setOrigin(0.5).setVisible(false);
+    this.effects = new Effects(this, this.pixels, WORLD.width, 470);
   }
 
   /** Big words that jump out and fade. */
   shout(words: string): void {
-    this.banner.setText(words).setVisible(true);
-    this.bannerLeft = 1;
+    this.effects.shout(words);
   }
 
   override update(_time: number, delta: number): void {
@@ -126,8 +93,11 @@ export class PanesScene extends Phaser.Scene {
           this.hooks.onEvent(event);
         }
       }
-      this.moveShards(seconds);
-      this.moveWords(seconds);
+      this.effects.move(seconds);
+      for (const blast of this.blasts) {
+        blast.age += seconds;
+      }
+      this.blasts = this.blasts.filter((blast) => blast.age < 0.35);
       this.leaveTrails();
     }
     this.draw();
@@ -135,90 +105,28 @@ export class PanesScene extends Phaser.Scene {
 
   private react(event: GameEvent): void {
     if (event.type === 'smash') {
-      this.shatter(event.pane, 9);
+      this.effects.shatter(event.pane, 9, GLASS[event.pane.glass]);
       if (event.combo > 1) {
-        this.popUp(event.pane.x + event.pane.width / 2, event.pane.y, `+${event.points}`);
+        this.effects.popUp(event.pane.x + event.pane.width / 2, event.pane.y, `+${event.points}`);
       }
     } else if (event.type === 'boom') {
       this.blasts.push({ x: event.x, y: event.y, age: 0 });
-      this.burst(event.x, event.y, 16, FLAMES, 420);
+      this.effects.burst(event.x, event.y, 16, FLAMES, 420);
       if (!this.calm) {
         this.holdLeft = BLAST_PAUSE;
         this.cameras.main.shake(220, 0.012);
       }
     } else if (event.type === 'pop') {
-      this.burst(event.x, event.y, 14, CONFETTI, 260);
-      this.popUp(event.x, event.y, '+100');
+      this.effects.burst(event.x, event.y, 14, CONFETTI, 260);
+      this.effects.popUp(event.x, event.y, '+100');
     } else if (event.type === 'cleared') {
-      for (let i = 0; i < 6; i++) {
-        this.burst(40 + i * 64, 180 + (i % 2) * 90, 16, CONFETTI, 380);
-      }
+      this.effects.confetti();
       this.shout('Howzat!');
     } else if (event.type === 'crack') {
-      this.shatter(event.pane, 3);
+      this.effects.shatter(event.pane, 3, GLASS[event.pane.glass]);
     } else if ((event.type === 'lost' || event.type === 'over') && !this.calm) {
       this.cameras.main.shake(180, 0.008);
     }
-  }
-
-  private shatter(pane: Pane, count: number): void {
-    for (let i = 0; i < count; i++) {
-      this.shards.push({
-        x: pane.x + Math.random() * pane.width,
-        y: pane.y + Math.random() * pane.height,
-        vx: (Math.random() - 0.5) * 190,
-        vy: -Math.random() * 130,
-        turn: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 12,
-        size: 3 + Math.random() * 5,
-        left: 0.75,
-        colour: GLASS[pane.glass],
-      });
-    }
-  }
-
-  private burst(x: number, y: number, count: number, colours: readonly number[], speed: number): void {
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const push = speed * (0.35 + Math.random() * 0.65);
-      this.shards.push({
-        x,
-        y,
-        vx: Math.cos(angle) * push,
-        vy: Math.sin(angle) * push - 60,
-        turn: angle,
-        spin: (Math.random() - 0.5) * 16,
-        size: 4 + Math.random() * 6,
-        left: 0.6 + Math.random() * 0.5,
-        colour: colours[i % colours.length],
-      });
-    }
-  }
-
-  private popUp(x: number, y: number, words: string): void {
-    const pop = this.pops[this.nextPop];
-    this.nextPop = (this.nextPop + 1) % POP_COUNT;
-    pop.left = 0.7;
-    pop.text.setText(words).setPosition(Phaser.Math.Clamp(x, 26, WORLD.width - 26), y).setVisible(true);
-  }
-
-  private moveWords(seconds: number): void {
-    for (const pop of this.pops) {
-      if (pop.left > 0) {
-        pop.left -= seconds;
-        pop.text.y -= 46 * seconds;
-        pop.text.setAlpha(Math.min(1, pop.left * 3)).setVisible(pop.left > 0);
-      }
-    }
-    if (this.bannerLeft > 0) {
-      this.bannerLeft -= seconds;
-      const grow = Math.min(1, (1 - this.bannerLeft) * 9);
-      this.banner.setScale(1.5 - grow * 0.5).setAlpha(Math.min(1, this.bannerLeft * 3)).setVisible(this.bannerLeft > 0);
-    }
-    for (const blast of this.blasts) {
-      blast.age += seconds;
-    }
-    this.blasts = this.blasts.filter((blast) => blast.age < 0.35);
   }
 
   private leaveTrails(): void {
@@ -230,17 +138,6 @@ export class PanesScene extends Phaser.Scene {
       }
       this.trails.set(ball, trail);
     }
-  }
-
-  private moveShards(seconds: number): void {
-    for (const shard of this.shards) {
-      shard.vy += 620 * seconds;
-      shard.x += shard.vx * seconds;
-      shard.y += shard.vy * seconds;
-      shard.turn += shard.spin * seconds;
-      shard.left -= seconds;
-    }
-    this.shards = this.shards.filter((shard) => shard.left > 0);
   }
 
   /** A dusky brick wall, drawn once. */
@@ -285,9 +182,7 @@ export class PanesScene extends Phaser.Scene {
       this.drawTrail(g, ball, state.heavyLeft > 0);
       this.drawBall(g, ball.x, ball.y);
     }
-    for (const shard of this.shards) {
-      this.drawShard(g, shard);
-    }
+    this.effects.draw(g);
   }
 
   private drawPane(g: Phaser.GameObjects.Graphics, pane: Pane): void {
@@ -454,16 +349,5 @@ export class PanesScene extends Phaser.Scene {
         g.fillRect(x - 6, y - 1.8, 12, 3.6).fillRect(x - 1.8, y - 6, 3.6, 12);
         break;
     }
-  }
-
-  private drawShard(g: Phaser.GameObjects.Graphics, shard: Shard): void {
-    const corner = (angle: number, size: number) => ({
-      x: shard.x + Math.cos(shard.turn + angle) * size,
-      y: shard.y + Math.sin(shard.turn + angle) * size,
-    });
-    const a = corner(0, shard.size);
-    const b = corner(2.3, shard.size * 0.7);
-    const c = corner(4.1, shard.size * 0.8);
-    g.fillStyle(shard.colour, Math.min(1, shard.left * 2.5)).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
   }
 }

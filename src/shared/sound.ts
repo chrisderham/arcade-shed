@@ -1,6 +1,6 @@
 // Sounds made on the spot with the Web Audio API, so there are no sound files to download.
 
-export type SoundName = 'bat' | 'wall' | 'stone' | 'crack' | 'smash' | 'lost' | 'power' | 'cleared' | 'over' | 'fire' | 'shot' | 'net' | 'boom' | 'pop';
+export type SoundName = 'bat' | 'wall' | 'stone' | 'crack' | 'smash' | 'lost' | 'power' | 'cleared' | 'over' | 'fire' | 'shot' | 'net' | 'boom' | 'pop' | 'jump' | 'egg' | 'goat';
 
 const VOLUME = 0.4;
 
@@ -128,6 +128,19 @@ export function playSound(name: SoundName, combo = 1): void {
     case 'pop':
       hiss(a, 0.05, 0.6, 1800);
       tone(a, 0, 0.12, 0.3, 700, 1500, 'sine');
+      break;
+    case 'jump':
+      tone(a, 0, 0.16, 0.22, 260, 620, 'square');
+      break;
+    case 'egg':
+      tone(a, 0, 0.07, 0.22, 988, 988, 'triangle');
+      tone(a, 0.07, 0.16, 0.22, 1319, 1319, 'triangle');
+      break;
+    case 'goat':
+      // Four quick wobbles make a bleat.
+      for (let i = 0; i < 4; i++) {
+        tone(a, i * 0.07, 0.075, 0.13, 430 - i * 14, 350 - i * 14, 'sawtooth');
+      }
       break;
     case 'lost':
       tone(a, 0, 0.45, 0.35, 330, 90, 'triangle');

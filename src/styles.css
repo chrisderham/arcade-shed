@@ -90,6 +90,7 @@ button {
   touch-action: manipulation;
 }
 
+a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -108,11 +109,76 @@ button:focus-visible {
   fill: var(--ink);
 }
 
+#picker {
+  width: min(100%, 460px);
+  max-height: 100%;
+  padding: 20px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  text-align: center;
+}
+
+#picker h1 {
+  margin: 0 0 22px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+#picker nav {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 2px solid #4a476e;
+  border-radius: 14px;
+  background: #221f3d;
+  color: var(--soft);
+  text-align: left;
+  text-decoration: none;
+}
+
+.card:active {
+  border-color: var(--amber);
+}
+
+.card svg {
+  flex: none;
+  width: 126px;
+  border-radius: 8px;
+}
+
+.card b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.card small {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  color: var(--amber);
+}
+
+#picker > small {
+  color: var(--soft);
+}
+
 #hint {
   position: absolute;
-  inset: 62% 0 auto;
+  inset: 60% 5cqw auto;
   margin: 0;
-  padding: 0 8cqw;
+  padding: 3cqw;
+  border-radius: 3cqw;
+  background: rgb(23 22 43 / 82%);
   text-align: center;
   font-size: 4.6cqw;
   line-height: 1.45;
@@ -177,7 +243,8 @@ button:focus-visible {
   font-weight: 700;
 }
 
-#panel small {
-  font-size: 3.2cqw;
+#panel a {
+  padding: 3cqw 6cqw;
+  font-size: 4.4cqw;
   color: var(--soft);
 }

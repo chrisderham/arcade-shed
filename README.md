@@ -12,6 +12,13 @@ while playing. It is an installable web app (PWA) that works offline.
   balls, a fireball that goes straight through five panes, a bowling machine on the bat (four volleys), a wide bat, a safety net, a slow
   ball or an extra ball. Pop the balloon for its parcel. On a computer, use the mouse, or the arrow keys, Space and Escape.
 
+- **Bale Out**: a goat in the hayloft has the farmer's lunch and is kicking hay bales down the barn. The farmer runs by
+  himself and turns round at the ends. Tap to jump, swipe left or right to turn, and swipe up to take the next ladder
+  (on a ladder, swipe down to go back). Bales can't hurt him on a ladder. Eggs are points, a pitchfork bursts three
+  bales, a turnip keeps the goat busy for six seconds and a pie is an extra life. Pink bales bounce: jump them or run
+  underneath. Striped trapdoors sometimes let a bale through. Five barns, then round again, quicker. On a computer, use
+  the arrow keys, Space and Escape.
+
 The music is a loop played by a small synthesiser (`src/shared/music.ts`). Parts join as the level empties and the
 combo climbs, and it speeds up. Music and sounds have separate switches on the title and pause screens.
 
@@ -22,17 +29,20 @@ The best score and the sound and music settings are kept on the device. A game u
 ```powershell
 npm install
 npm run dev        # http://localhost:5173
-npm test           # the rules, and a robot player that clears every level
+npm test           # the rules, and robot players that check every level is fair
 npm run build      # type-check, then build to dist/
 npm run icons      # regenerate the PNG icons from public/icon.svg
 ```
 
-- `src/games/panes/core.ts`: the rules, with no drawing or touch in them. Speeds, sizes and prizes are the constants
-  at the top.
-- `src/games/panes/levels.ts`: the windows, drawn as text.
-- `src/games/panes/scene.ts`: the drawing, with [Phaser](https://phaser.io).
-- `src/games/panes/game.ts`: joins the rules, drawing, controls and panels together.
-- `src/shared`: sound, music, touch control and saved scores, for later games to use too.
+Each game has a folder in `src/games` with the same files:
+
+- `core.ts`: the rules, with no drawing or touch in them. Speeds, sizes and prizes are the constants at the top.
+- `levels.ts` or `barns.ts`: the levels.
+- `scene.ts`: the drawing, with [Phaser](https://phaser.io).
+- `game.ts`: joins the rules, drawing, controls and words together.
+
+`src/shared` has what they share: the score line and panels (`shell.ts`), effects, sound, music, touch control and saved
+scores. `src/main.ts` is the game picker; each game has its own address, such as `#bales`.
 
 Live at <https://chrisderham.github.io/arcade-shed/>. Every push to `main` is tested, built and published by
 `.github/workflows/deploy.yml`.

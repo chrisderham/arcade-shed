@@ -13,12 +13,44 @@
     <title>Arcade Shed</title>
   </head>
   <body>
-    <main id="stage">
+    <main id="picker" hidden>
+      <h1>Arcade Shed</h1>
+      <nav>
+        <a class="card" href="#panes">
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <rect width="120" height="80" fill="#252342" />
+            <path fill="#e8505b" d="M6 10h24v12H6z" /><path fill="#f2a541" d="M34 10h24v12H34z" />
+            <path fill="#3fb8af" d="M62 10h24v12H62z" /><path fill="#4f86e8" d="M90 10h24v12H90z" />
+            <path fill="#a56de2" d="M6 26h24v12H6z" /><path fill="#e8505b" d="M90 26h24v12H90z" />
+            <path fill="#bfe9ff" d="M44 28l8 2-6 5zM66 27l7 5-8 2zM56 34l5-3 1 7z" />
+            <circle cx="60" cy="50" r="6" fill="#d42f38" />
+            <rect x="42" y="66" width="36" height="7" rx="3.5" fill="#e9c48b" />
+          </svg>
+          <span><b>Smashing Panes</b>Bat, ball and fireworks<small id="best-panes"></small></span>
+        </a>
+        <a class="card" href="#bales">
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <rect width="120" height="80" fill="#4a2323" />
+            <path fill="#b87a3d" d="M0 32h96v5H0zM24 70h96v5H24z" />
+            <path fill="#9fe0ef" d="M80 37h3v33h-3zM93 37h3v33h-3zM82 44h12v2H82zM82 52h12v2H82zM82 60h12v2H82z" />
+            <circle cx="58" cy="23" r="9" fill="#e9bd4f" /><circle cx="58" cy="23" r="4.5" fill="none" stroke="#9a6a20" stroke-width="2" />
+            <circle cx="42" cy="61" r="9" fill="#e9bd4f" /><circle cx="42" cy="61" r="4.5" fill="none" stroke="#9a6a20" stroke-width="2" />
+            <ellipse cx="18" cy="21" rx="12" ry="7" fill="#f6f2ea" /><path fill="#f6f2ea" d="M8 24h3v8H8zM24 24h3v8h-3z" />
+            <circle cx="30" cy="13" r="5" fill="#f6f2ea" /><path stroke="#8d7b62" stroke-width="2" d="M28 9l-3-6M31 8V2" />
+            <path fill="#4775c8" d="M61 48h9v13h-9z" /><circle cx="65.500" cy="43" r="4.500" fill="#f3bf97" />
+            <path fill="#e9c46a" d="M57 39h17v3H57zM61 34h9v6h-9z" />
+          </svg>
+          <span><b>Bale Out</b>Get your lunch back from the goat<small id="best-bales"></small></span>
+        </a>
+      </nav>
+      <small id="version"></small>
+    </main>
+    <main id="stage" hidden>
       <div id="canvas"></div>
       <header id="hud" hidden>
         <div class="figure"><span>Score</span><b id="score">0</b></div>
-        <div class="figure"><span>Level</span><b id="level">1</b></div>
-        <div class="figure"><span>Balls</span><b id="lives">3</b></div>
+        <div class="figure"><span id="level-word">Level</span><b id="level">1</b></div>
+        <div class="figure"><span id="lives-word">Lives</span><b id="lives">3</b></div>
         <button id="pause" type="button" aria-label="Pause">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
         </button>
@@ -33,7 +65,7 @@
           <button id="panel-music" type="button"></button>
           <button id="panel-sound" type="button"></button>
         </div>
-        <small id="version"></small>
+        <a id="panel-games" href="#">All games</a>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
