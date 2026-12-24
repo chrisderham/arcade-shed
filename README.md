@@ -19,6 +19,17 @@ while playing. It is an installable web app (PWA) that works offline.
   underneath. Striped trapdoors sometimes let a bale through. Five barns, then round again, quicker. On a computer, use
   the arrow keys, Space and Escape.
 
+- **Shoo!**: it is the night before the village show, and birds are diving on six prize vegetables. Tap the sky to send
+  up a rocket from the nearest crate; its burst scares off every bird it touches, and each one after the first is worth
+  more. Thirty rockets a wave. Birds with a stolen rocket set off a second burst, flocks split in three, gulls are fast
+  and magpies drop rooks as they cross. Later on some go for the crates. The parcel under the balloon holds four bigger
+  rockets, a refill or a scarecrow that saves one vegetable. A vegetable grows back after every third wave.
+
+- **Slugs Away!**: garden pests march down on the lettuces in rows, faster as there are fewer of them. Drag to move; the
+  hose never stops. Snails take two hits, and from the third wave beetles break away and fly at you. Flowerpots give
+  shelter until the slime and your own water wear them away, and a third of the slime is aimed at you. Hit the golden snail for a twin hose, sprinkler, soapy water that goes through
+  three, new pots or a life; the hose prizes last a set number of squirts. Five waves, then round again, faster.
+
 The music is a loop played by a small synthesiser (`src/shared/music.ts`). Parts join as the level empties and the
 combo climbs, and it speeds up. Music and sounds have separate switches on the title and pause screens.
 
@@ -37,7 +48,7 @@ npm run icons      # regenerate the PNG icons from public/icon.svg
 Each game has a folder in `src/games` with the same files:
 
 - `core.ts`: the rules, with no drawing or touch in them. Speeds, sizes and prizes are the constants at the top.
-- `levels.ts` or `barns.ts`: the levels.
+- `levels.ts`, `barns.ts` or `waves.ts`: the levels, for the games that have fixed ones.
 - `scene.ts`: the drawing, with [Phaser](https://phaser.io).
 - `game.ts`: joins the rules, drawing, controls and words together.
 
