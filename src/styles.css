@@ -109,7 +109,8 @@ button:focus-visible {
   fill: var(--ink);
 }
 
-#picker {
+#picker,
+#share {
   width: min(100%, 460px);
   max-height: 100%;
   padding: 20px;
@@ -118,7 +119,8 @@ button:focus-visible {
   text-align: center;
 }
 
-#picker h1 {
+#picker h1,
+#share h1 {
   margin: 0 0 22px;
   font-size: 40px;
   line-height: 1;
@@ -169,6 +171,89 @@ button:focus-visible {
 }
 
 #picker > small {
+  color: var(--soft);
+}
+
+.share-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: 14px;
+  border: 2px solid #4a476e;
+  border-radius: 14px;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.share-link svg {
+  width: 22px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+
+#share-code {
+  width: min(100%, 300px, 44dvh);
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+#share-code svg {
+  display: block;
+  width: 100%;
+}
+
+#share h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+
+#share ol {
+  margin: 0;
+  padding-left: 1.4em;
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+#share li + li {
+  margin-top: 6px;
+}
+
+#share li::marker {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+#share p {
+  margin: 16px 0;
+  font-size: 17px;
+}
+
+#share-address {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#share-send {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--amber);
+  color: #2b1a05;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+#share > a {
+  display: inline-block;
+  padding: 14px 24px;
+  font-size: 17px;
   color: var(--soft);
 }
 

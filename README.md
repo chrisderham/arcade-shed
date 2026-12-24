@@ -30,6 +30,10 @@ while playing. It is an installable web app (PWA) that works offline.
   shelter until the slime and your own water wear them away, and a third of the slime is aimed at you. Hit the golden snail for a twin hose, sprinkler, soapy water that goes through
   three, new pots or a life; the hose prizes last a set number of squirts. Five waves, then round again, faster.
 
+**Share**, on the game picker, shows a QR code of the app's address for another phone or tablet to scan, a short address
+to read out (arcade.derham.me.uk, which forwards to the real one) and, where the device has a share menu, a button to
+send the link. The code is kept ready-made in `src/shared/share.ts`, so it works offline.
+
 The music is a loop played by a small synthesiser (`src/shared/music.ts`). Parts join as the level empties and the
 combo climbs, and it speeds up. Music and sounds have separate switches on the title and pause screens.
 
